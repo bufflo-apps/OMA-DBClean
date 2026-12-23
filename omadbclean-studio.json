@@ -1,0 +1,59 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "Read-only SQLite overlap analyzer: folders/options left, cleanup candidates / databases / tables / report tabs right. Rust+Tauri, 10 themes, English default / Korean saved.",
+      "features": [
+        "Scan folders or dropped .db files for SQLite databases (header check), manual scan only",
+        "Per DB: size, WAL, journal mode, free pages; per table: rows, size, columns, indexes, date min/max",
+        "Cleanup candidates: same table across DBs, same DB file name, free pages, large WAL, backup-like names, empty tables",
+        "Estimated saving (upper bound) with confidence, progress popup + cancel",
+        "Markdown report export on button click only",
+        "READ-ONLY: never deletes, moves, vacuums, or modifies any database",
+        "Known-table classes from 2026-12-23 source audit: unused / collect-only / archive / retention candidates",
+        "Progress status window for long work: task, current item, real %/bar/done-total or indeterminate (no fake %), completion + failure notifications"
+      ],
+      "github": "",
+      "id": "omadbclean",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v4",
+      "links": [],
+      "memo": "OneMoreApp public name OMA-DBClean. v2 adds known unused/collect-only/archive/retention table candidates from source audit. Read-only, never deletes. PC build/run not yet confirmed.",
+      "name": "OMA-DBClean",
+      "site": "",
+      "versions": [
+        {
+          "version": "v3",
+          "date": "2026-12-23",
+          "status": "최신",
+          "blocked": false,
+          "memo": "",
+          "note": "v3: progress status window (task/current item/real % or indeterminate, done/total) + completion/failure notifications for long work; preview/confirm and design unchanged. v2 do not build. PC build/run not yet confirmed."
+        },
+        {
+          "blocked": false,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "v2: known unused (asset_caps, asset_quotes), collect-only (naver_daily_backup, raw_trade, etc.), archive (asset_daily_bars_replaced) and retention table candidates. v1 do not build.",
+          "status": "이전",
+          "version": "v2"
+        },
+        {
+          "blocked": false,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "First version: read-only DB scan, table overlap candidates with saving estimate, report export, 10 themes, EN/KO.",
+          "status": "이전",
+          "version": "v1"
+        },
+        {
+          "version": "v4",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-DBClean (OMA- distribution naming). No functional change."
+        }
+      ],
+      "zip_prefix": "omadbclean"
+    }
+  ]
+}
