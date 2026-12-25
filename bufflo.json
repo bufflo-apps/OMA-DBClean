@@ -5,7 +5,7 @@
  "kind": "linux",
  "version": "v4",
  "display_version": "0.4.0",
- "released_at": "2026-12-24",
+ "released_at": "2026-12-25",
  "summary": "Read-only SQLite overlap analyzer: folders/options left, cleanup candidates / databases / tables / report tabs right. Rust+Tauri, 10 themes, English default / Korean saved.",
  "category": "데스크톱·유틸리티",
  "title_ko": "OMA-DBClean",
