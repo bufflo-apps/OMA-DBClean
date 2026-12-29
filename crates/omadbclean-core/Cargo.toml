@@ -1,0 +1,14 @@
+[package]
+name = "omadbclean-core"
+version = "0.5.0"
+edition = "2021"
+description = "OMA-DBClean core - read-only SQLite duplicate/overlap analysis"
+
+[dependencies]
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[dev-dependencies]
+serde_json = "1"

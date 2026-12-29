@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="caramel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMA-DBClean</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="tools">
+    <button id="scanBtn" class="primary" data-i18n="scan" title="Scan (read-only)">▶ Analyze databases</button>
+    <button id="cancelBtn" class="hidden" data-i18n="cancel">Cancel</button>
+    <span class="sep"></span>
+    <span class="badge" data-i18n="readOnly">READ-ONLY · preview only, nothing is deleted</span>
+  </div>
+  <div class="tools right">
+    <select id="themeSel" title="Theme"></select>
+    <select id="langSel" title="Language">
+      <option value="en">English</option>
+      <option value="ko">한국어</option>
+    </select>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="side">
+    <h3 data-i18n="folders">Folders / DB files to scan</h3>
+    <div class="row">
+      <input id="pathInput" type="text" placeholder="~/srv">
+      <button id="addBtn" data-i18n="add">Add</button>
+    </div>
+    <ul id="pathList" class="path-list"></ul>
+    <p class="hint" data-i18n="dropHint">Drag &amp; drop folders or .db files here, or type a path.</p>
+    <h3 data-i18n="presets">Quick add</h3>
+    <div class="preset-row">
+      <button class="preset" data-path="~/stock">~/stock</button>
+      <button class="preset" data-path="~/srv">~/srv</button>
+      <button class="preset" data-path="/srv/nfs/share">/srv/nfs/share</button>
+      <button class="preset" data-path="~/bin">~/bin</button>
+    </div>
+    <h3 data-i18n="options">Options</h3>
+    <label class="check"><input type="checkbox" id="optRecursive" checked>
+      <span data-i18n="recursive">Include subfolders</span></label>
+    <label class="check"><input type="checkbox" id="optRows" checked>
+      <span data-i18n="countRows">Count rows per table (slower on huge DBs)</span></label>
+    <label class="check"><input type="checkbox" id="optDates" checked>
+      <span data-i18n="dateRange">Date column min/max</span></label>
+    <label class="check"><input type="checkbox" id="optHash" checked>
+      <span data-i18n="hashDup">Duplicate file hash (same-size files only)</span></label>
+    <label class="check"><input type="checkbox" id="optIndex" checked>
+      <span data-i18n="indexAnalysis">Index analysis (duplicate / redundant indexes)</span></label>
+    <label class="check"><input type="checkbox" id="optCache" checked>
+      <span data-i18n="useCache">Use scan cache (unchanged DBs are not re-read)</span></label>
+    <div class="opt-row">
+      <span data-i18n="integrity">Integrity check</span>
+      <select id="optIntegrity">
+        <option value="off" data-i18n="integrityOff">Off</option>
+        <option value="quick" selected data-i18n="integrityQuick">Quick (quick_check)</option>
+        <option value="full" data-i18n="integrityFull">Full (+ foreign keys)</option>
+      </select>
+    </div>
+    <div class="opt-row">
+      <span data-i18n="workers">Parallel workers</span>
+      <select id="optWorkers">
+        <option value="0" selected data-i18n="workersAuto">Auto</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="4">4</option>
+        <option value="8">8</option>
+      </select>
+    </div>
+    <button id="clearCacheBtn" data-i18n="clearCache">Clear scan cache</button>
+    <div id="summary" class="summary"></div>
+  </aside>
+
+  <section class="results">
+    <div class="tabs">
+      <button class="tab active" data-tab="candidates" data-i18n="tabCandidates">Cleanup candidates</button>
+      <button class="tab" data-tab="dbs" data-i18n="tabDbs">Databases</button>
+      <button class="tab" data-tab="tables" data-i18n="tabTables">Tables</button>
+      <button class="tab" data-tab="duplicates" data-i18n="tabDuplicates">Duplicate files</button>
+      <button class="tab" data-tab="schema" data-i18n="tabSchema">Schema compare</button>
+      <button class="tab" data-tab="indexes" data-i18n="tabIndexes">Indexes</button>
+      <button class="tab" data-tab="snapshot" data-i18n="tabSnapshot">Snapshot</button>
+      <button class="tab" data-tab="sql" data-i18n="tabSql">Cleanup SQL</button>
+      <button class="tab" data-tab="report" data-i18n="tabReport">Report</button>
+      <input id="searchInput" type="text" data-i18n-ph="searchPh" placeholder="Search table / DB name">
+    </div>
+    <div id="statusBar" class="status" data-i18n="ready">Add folders, then press “Analyze databases”. Nothing is changed or deleted.</div>
+    <div id="tabBody" class="tab-body"></div>
+    <div id="reportBar" class="report-bar hidden">
+      <input id="reportPath" type="text" value="~/omadbclean-report.md">
+      <button id="saveReportBtn" class="primary" data-i18n="saveReport">Save report (.md)</button>
+    </div>
+    <div id="sqlBar" class="report-bar hidden">
+      <input id="sqlPath" type="text" value="~/omadbclean-cleanup.sql">
+      <button id="copySqlBtn" data-i18n="copySql">Copy SQL</button>
+      <button id="saveSqlBtn" class="primary" data-i18n="saveSql">Save SQL (.sql)</button>
+    </div>
+    <div id="snapshotBar" class="report-bar hidden">
+      <input id="snapshotPath" type="text" value="~/omadbclean-snapshot.json">
+      <button id="saveSnapshotBtn" class="primary" data-i18n="saveSnapshot">Save snapshot</button>
+      <button id="compareSnapshotBtn" data-i18n="compareSnapshot">Compare with this file</button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span id="footInfo"></span>
+  <span class="ver">omadbclean-v5 · v0.5.0</span>
+</footer>
+
+<div id="progressPopup" class="popup hidden">
+  <div class="popup-box">
+    <div class="popup-title" data-i18n="working">Analyzing (read-only)…</div>
+    <div class="bar"><div id="progressBar" class="bar-fill indet"></div></div>
+    <div class="popup-meta"><span id="progressPct"></span><span id="progressCount"></span></div>
+    <div id="progressText" class="popup-text"></div>
+    <div class="popup-actions">
+      <button id="progressCancel" data-i18n="cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
